@@ -6,7 +6,7 @@ WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; HERE="$(cd "$(dirname 
 NAME="$1"; SHAPE="$2"; RUNS="$3"; shift 3
 if pgrep -f "[l]ib/my_driver/driver|[t]hr_sim/lib/thr_sim|[r]un_sim.bash|[e]valuate.bash|[d]emo_best" > /dev/null; then echo "ABORT: something else is running"; exit 1; fi
 export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v anaconda | paste -sd:)"
-set +u; source /opt/ros/humble/setup.bash; source "$WS/install/setup.bash"; set -u
+set +u; source "${ROS_SETUP:-/opt/ros/humble/setup.bash}"; source "$WS/install/setup.bash"; set -u
 OUT="$WS/_RESULTS/2026-11-19_eval-result/$(date +%Y-%m-%d_%H%M)_observe_${NAME}_${SHAPE}"; mkdir -p "$OUT"
 P=(cruise_speed:=30.0 lat_accel:=40.0 brake_decel:=5.9 stop_aim:=1.5 lookahead_gain:=0.10 predict_time:=0.10 blend_lqr:=0.3 lqr_r:=3.0 ff_time:=0.10 stop_damp:=5.0 bang_brake:=true "$@")
 A=(); for p in "${P[@]}"; do A+=(-p "$p"); done; echo "${P[*]}" > "$OUT/params.txt"

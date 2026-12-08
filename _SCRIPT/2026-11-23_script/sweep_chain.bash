@@ -22,7 +22,7 @@ if busy; then
 fi
 
 export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v anaconda | paste -sd:)"
-set +u; source /opt/ros/humble/setup.bash; source "$WS/install/setup.bash"; set -u
+set +u; source "${ROS_SETUP:-/opt/ros/humble/setup.bash}"; source "$WS/install/setup.bash"; set -u
 
 OUT="$WS/_RESULTS/2026-11-23_eval-result/$(date +%Y-%m-%d_%H%M)_$SWEEP"
 mkdir -p "$OUT"; cp "$CFG" "$OUT/configs.txt"; : > "$OUT/summary.txt"

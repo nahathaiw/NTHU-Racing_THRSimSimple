@@ -12,7 +12,7 @@ WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # system tools first: Anaconda's python breaks ROS
 export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v anaconda | paste -sd:)"
 set +u
-source /opt/ros/humble/setup.bash
+source "${ROS_SETUP:-/opt/ros/humble/setup.bash}"
 source "$WS/install/setup.bash"
 
 # stop any leftover driver, and stop ours when this script ends

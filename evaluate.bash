@@ -41,7 +41,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-source "/opt/ros/${ROS_DISTRO:-humble}/setup.bash"
+source "${ROS_SETUP:-/opt/ros/${ROS_DISTRO:-humble}/setup.bash}"
 cd "$WS"
 if [ ! -f "$WS/install/setup.bash" ]; then
   echo "Workspace is not built. Source ROS, run colcon build --symlink-install, then launch again." >&2

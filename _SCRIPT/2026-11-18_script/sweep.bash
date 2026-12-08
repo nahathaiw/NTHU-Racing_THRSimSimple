@@ -13,7 +13,7 @@ RUNS=2
 # system tools first: Anaconda's python breaks ROS
 export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v anaconda | paste -sd:)"
 set +u   # ROS setup files read unset variables
-source /opt/ros/humble/setup.bash
+source "${ROS_SETUP:-/opt/ros/humble/setup.bash}"
 source "$WS/install/setup.bash"
 set -u
 

@@ -19,7 +19,7 @@ WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v anaconda | paste -sd:)"   # Anaconda's python breaks ROS
 set +u
-source /opt/ros/humble/setup.bash
+source "${ROS_SETUP:-/opt/ros/humble/setup.bash}"
 source "$WS/install/setup.bash"
 
 pkill -f "lib/my_driver/driver" 2>/dev/null
