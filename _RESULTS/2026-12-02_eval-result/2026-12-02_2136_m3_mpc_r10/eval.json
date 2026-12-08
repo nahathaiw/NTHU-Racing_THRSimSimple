@@ -1,0 +1,260 @@
+{
+  "time": "2026-12-06 01:02:09",
+  "status": "complete",
+  "planned_runs": 12,
+  "completed_runs": 12,
+  "plan": {
+    "shapes": [
+      "straight",
+      "wave",
+      "lane_change",
+      "circle"
+    ],
+    "repeats": 3
+  },
+  "overall_score": 63.65,
+  "per_path": {
+    "straight": {
+      "runs": 3,
+      "score": 59.076666666666675,
+      "tracking": 88.27,
+      "time_score": 26.086666666666662,
+      "v_eq": 7.826333333333333,
+      "stop": 66.66666666666667,
+      "mean_abs_stop_err": 2.3815,
+      "stopped": 2,
+      "results": [
+        "timeout",
+        "stopped",
+        "stopped"
+      ]
+    },
+    "wave": {
+      "runs": 3,
+      "score": 58.39666666666667,
+      "tracking": 86.43666666666667,
+      "time_score": 26.223333333333333,
+      "v_eq": 7.866666666666667,
+      "stop": 66.66666666666667,
+      "mean_abs_stop_err": 2.211,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "timeout",
+        "stopped"
+      ]
+    },
+    "lane_change": {
+      "runs": 3,
+      "score": 60.10333333333333,
+      "tracking": 90.72333333333334,
+      "time_score": 26.209999999999997,
+      "v_eq": 7.862666666666667,
+      "stop": 66.66666666666667,
+      "mean_abs_stop_err": 2.091,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "stopped",
+        "timeout"
+      ]
+    },
+    "circle": {
+      "runs": 3,
+      "score": 77.02666666666666,
+      "tracking": 94.31333333333333,
+      "time_score": 48.25333333333333,
+      "v_eq": 14.475666666666667,
+      "stop": 100.0,
+      "mean_abs_stop_err": 1.9026666666666667,
+      "stopped": 3,
+      "results": [
+        "stopped",
+        "stopped",
+        "stopped"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "shape": "straight",
+      "result": "timeout",
+      "score": 28.98,
+      "tracking": 72.44,
+      "time_score": 0.0,
+      "v_eq": 0.0,
+      "stop": 0.0,
+      "stop_err": null,
+      "completion": 0.7683,
+      "rms_cte": 0.1142,
+      "max_cte": 0.2058,
+      "time": 1418.45
+    },
+    {
+      "run": 2,
+      "shape": "straight",
+      "result": "stopped",
+      "score": 74.02,
+      "tracking": 95.86,
+      "time_score": 39.19,
+      "v_eq": 11.758,
+      "stop": 100.0,
+      "stop_err": 2.434,
+      "completion": 1.0,
+      "rms_cte": 0.0829,
+      "max_cte": 0.2044,
+      "time": 5.1
+    },
+    {
+      "run": 3,
+      "shape": "straight",
+      "result": "stopped",
+      "score": 74.23,
+      "tracking": 96.51,
+      "time_score": 39.07,
+      "v_eq": 11.721,
+      "stop": 100.0,
+      "stop_err": 2.329,
+      "completion": 1.0,
+      "rms_cte": 0.0698,
+      "max_cte": 0.1899,
+      "time": 5.12
+    },
+    {
+      "run": 4,
+      "shape": "wave",
+      "result": "stopped",
+      "score": 71.05,
+      "tracking": 88.74,
+      "time_score": 38.88,
+      "v_eq": 11.664,
+      "stop": 100.0,
+      "stop_err": 3.294,
+      "completion": 1.0,
+      "rms_cte": 0.2253,
+      "max_cte": 0.6007,
+      "time": 5.27
+    },
+    {
+      "run": 5,
+      "shape": "wave",
+      "result": "timeout",
+      "score": 33.0,
+      "tracking": 82.51,
+      "time_score": 0.0,
+      "v_eq": 0.0,
+      "stop": 0.0,
+      "stop_err": null,
+      "completion": 0.9558,
+      "rms_cte": 0.2736,
+      "max_cte": 0.5795,
+      "time": 257405.36
+    },
+    {
+      "run": 6,
+      "shape": "wave",
+      "result": "stopped",
+      "score": 71.14,
+      "tracking": 88.06,
+      "time_score": 39.79,
+      "v_eq": 11.936,
+      "stop": 100.0,
+      "stop_err": 1.128,
+      "completion": 1.0,
+      "rms_cte": 0.2388,
+      "max_cte": 0.4393,
+      "time": 5.15
+    },
+    {
+      "run": 7,
+      "shape": "lane_change",
+      "result": "stopped",
+      "score": 73.03,
+      "tracking": 93.57,
+      "time_score": 39.01,
+      "v_eq": 11.702,
+      "stop": 100.0,
+      "stop_err": 3.062,
+      "completion": 1.0,
+      "rms_cte": 0.1287,
+      "max_cte": 0.3781,
+      "time": 5.17
+    },
+    {
+      "run": 8,
+      "shape": "lane_change",
+      "result": "stopped",
+      "score": 73.84,
+      "tracking": 94.99,
+      "time_score": 39.62,
+      "v_eq": 11.886,
+      "stop": 100.0,
+      "stop_err": 1.12,
+      "completion": 1.0,
+      "rms_cte": 0.1002,
+      "max_cte": 0.3435,
+      "time": 5.09
+    },
+    {
+      "run": 9,
+      "shape": "lane_change",
+      "result": "timeout",
+      "score": 33.44,
+      "tracking": 83.61,
+      "time_score": 0.0,
+      "v_eq": 0.0,
+      "stop": 0.0,
+      "stop_err": null,
+      "completion": 0.8917,
+      "rms_cte": 0.1248,
+      "max_cte": 0.3231,
+      "time": 12656.45
+    },
+    {
+      "run": 10,
+      "shape": "circle",
+      "result": "stopped",
+      "score": 77.05,
+      "tracking": 94.16,
+      "time_score": 48.46,
+      "v_eq": 14.537,
+      "stop": 100.0,
+      "stop_err": 1.885,
+      "completion": 1.0,
+      "rms_cte": 0.1168,
+      "max_cte": 0.3521,
+      "time": 6.48
+    },
+    {
+      "run": 11,
+      "shape": "circle",
+      "result": "stopped",
+      "score": 76.96,
+      "tracking": 94.37,
+      "time_score": 48.04,
+      "v_eq": 14.411,
+      "stop": 100.0,
+      "stop_err": 2.602,
+      "completion": 1.0,
+      "rms_cte": 0.1127,
+      "max_cte": 0.3972,
+      "time": 6.54
+    },
+    {
+      "run": 12,
+      "shape": "circle",
+      "result": "stopped",
+      "score": 77.07,
+      "tracking": 94.41,
+      "time_score": 48.26,
+      "v_eq": 14.479,
+      "stop": 100.0,
+      "stop_err": 1.221,
+      "completion": 1.0,
+      "rms_cte": 0.1119,
+      "max_cte": 0.3289,
+      "time": 6.51
+    }
+  ]
+}

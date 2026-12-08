@@ -1,0 +1,196 @@
+{
+  "time": "2026-12-02 20:11:01",
+  "status": "complete",
+  "planned_runs": 8,
+  "completed_runs": 8,
+  "plan": {
+    "shapes": [
+      "straight",
+      "wave",
+      "lane_change",
+      "circle"
+    ],
+    "repeats": 2
+  },
+  "overall_score": 57.64,
+  "per_path": {
+    "straight": {
+      "runs": 2,
+      "score": 49.120000000000005,
+      "tracking": 97.42,
+      "time_score": 25.384999999999998,
+      "v_eq": 7.616,
+      "stop": 0.0,
+      "mean_abs_stop_err": 12.202,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    "wave": {
+      "runs": 2,
+      "score": 65.485,
+      "tracking": 92.475,
+      "time_score": 21.235,
+      "v_eq": 6.3705,
+      "stop": 100.0,
+      "mean_abs_stop_err": 3.336,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    "lane_change": {
+      "runs": 2,
+      "score": 47.805,
+      "tracking": 96.125,
+      "time_score": 23.384999999999998,
+      "v_eq": 7.0155,
+      "stop": 0.0,
+      "mean_abs_stop_err": 14.1935,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "stopped"
+      ]
+    },
+    "circle": {
+      "runs": 2,
+      "score": 68.13499999999999,
+      "tracking": 98.995,
+      "time_score": 21.355,
+      "v_eq": 6.406499999999999,
+      "stop": 100.0,
+      "mean_abs_stop_err": 4.1925,
+      "stopped": 2,
+      "results": [
+        "stopped",
+        "stopped"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "shape": "straight",
+      "result": "stopped",
+      "score": 49.95,
+      "tracking": 98.93,
+      "time_score": 25.95,
+      "v_eq": 7.786,
+      "stop": 0.0,
+      "stop_err": 13.542,
+      "completion": 1.0,
+      "rms_cte": 0.0215,
+      "max_cte": 0.0648,
+      "time": 7.71
+    },
+    {
+      "run": 2,
+      "shape": "straight",
+      "result": "stopped",
+      "score": 48.29,
+      "tracking": 95.91,
+      "time_score": 24.82,
+      "v_eq": 7.446,
+      "stop": 0.0,
+      "stop_err": 10.862,
+      "completion": 1.0,
+      "rms_cte": 0.0818,
+      "max_cte": 0.1891,
+      "time": 8.06
+    },
+    {
+      "run": 3,
+      "shape": "wave",
+      "result": "stopped",
+      "score": 65.23,
+      "tracking": 92.08,
+      "time_score": 20.99,
+      "v_eq": 6.298,
+      "stop": 100.0,
+      "stop_err": 3.396,
+      "completion": 1.0,
+      "rms_cte": 0.1584,
+      "max_cte": 0.2977,
+      "time": 9.76
+    },
+    {
+      "run": 4,
+      "shape": "wave",
+      "result": "stopped",
+      "score": 65.74,
+      "tracking": 92.87,
+      "time_score": 21.48,
+      "v_eq": 6.443,
+      "stop": 100.0,
+      "stop_err": 3.276,
+      "completion": 1.0,
+      "rms_cte": 0.1426,
+      "max_cte": 0.2695,
+      "time": 9.54
+    },
+    {
+      "run": 5,
+      "shape": "lane_change",
+      "result": "stopped",
+      "score": 47.03,
+      "tracking": 95.89,
+      "time_score": 21.69,
+      "v_eq": 6.506,
+      "stop": 0.0,
+      "stop_err": 14.455,
+      "completion": 1.0,
+      "rms_cte": 0.0823,
+      "max_cte": 0.2139,
+      "time": 9.3
+    },
+    {
+      "run": 6,
+      "shape": "lane_change",
+      "result": "stopped",
+      "score": 48.58,
+      "tracking": 96.36,
+      "time_score": 25.08,
+      "v_eq": 7.525,
+      "stop": 0.0,
+      "stop_err": 13.932,
+      "completion": 1.0,
+      "rms_cte": 0.0728,
+      "max_cte": 0.1954,
+      "time": 8.04
+    },
+    {
+      "run": 7,
+      "shape": "circle",
+      "result": "stopped",
+      "score": 68.05,
+      "tracking": 98.78,
+      "time_score": 21.36,
+      "v_eq": 6.409,
+      "stop": 100.0,
+      "stop_err": 3.96,
+      "completion": 1.0,
+      "rms_cte": 0.0245,
+      "max_cte": 0.0528,
+      "time": 14.71
+    },
+    {
+      "run": 8,
+      "shape": "circle",
+      "result": "stopped",
+      "score": 68.22,
+      "tracking": 99.21,
+      "time_score": 21.35,
+      "v_eq": 6.404,
+      "stop": 100.0,
+      "stop_err": 4.425,
+      "completion": 1.0,
+      "rms_cte": 0.0159,
+      "max_cte": 0.0382,
+      "time": 14.72
+    }
+  ]
+}

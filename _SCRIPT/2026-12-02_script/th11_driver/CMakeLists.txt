@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.10)
+project(th11_driver)
+set(CMAKE_CXX_STANDARD 17)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(thr_sim_msgs REQUIRED)
+# TH11's own headers, used unchanged (path from env var or default location)
+if(DEFINED ENV{TH11_SRC})
+  set(TH11_SRC $ENV{TH11_SRC})
+else()
+  set(TH11_SRC $ENV{HOME}/NTHU_RACING/TH11-Driverless/src)
+endif()
+add_executable(driver src/th11_driver_node.cpp)
+target_include_directories(driver PRIVATE
+  ${TH11_SRC}/3_drive/profiler/include
+  ${TH11_SRC}/3_drive/control/include
+  ${TH11_SRC}/lib/util/include)
+ament_target_dependencies(driver rclcpp std_msgs thr_sim_msgs)
+install(TARGETS driver DESTINATION lib/${PROJECT_NAME})
+ament_package()

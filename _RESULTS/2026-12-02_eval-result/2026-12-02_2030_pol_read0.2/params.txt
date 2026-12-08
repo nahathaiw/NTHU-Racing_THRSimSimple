@@ -1,0 +1,1 @@
+POL + -p speed_read_time:=0.2

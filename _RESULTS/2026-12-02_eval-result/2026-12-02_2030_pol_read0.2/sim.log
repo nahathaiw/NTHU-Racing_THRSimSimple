@@ -1,0 +1,57 @@
+Evaluating straight,wave,lane_change,circle x 3 run(s); driver expected on ROS_DOMAIN_ID=62
+[INFO] [launch]: All log files can be found below /home/nahathai/.ros/log/2026-12-02-20-30-04-264421-zephyrus-163065
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [vehicle_sim-1]: process started with pid [163066]
+[INFO] [sim_ctrl-2]: process started with pid [163068]
+[vehicle_sim-1] [INFO] [1796214604.416327667] [vehicle_sim]: Vehicle sim ready (L=2.5 m, dt=0.01 s, init=(0.0, 0.0, 0.0))
+[sim_ctrl-2] [INFO] [1796214604.468057405] [sim_ctrl]: Path 'wave', 61.5 m to the finish. Evaluating ['straight', 'wave', 'lane_change', 'circle'] x 3 run(s) once vehicle_sim and a driver are up.
+[sim_ctrl-2] [INFO] [1796214604.502668372] [sim_ctrl]: Waiting for vehicle_sim (ROS_DOMAIN_ID=62)...
+[sim_ctrl-2] [INFO] [1796214604.602682645] [sim_ctrl]: === Evaluation: 12 runs over ['straight', 'wave', 'lane_change', 'circle'] ===
+[sim_ctrl-2] [INFO] [1796214604.603624618] [sim_ctrl]: === Run 1/12 on 'straight': reset sent ===
+[vehicle_sim-1] [INFO] [1796214604.603963806] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214610.701651548] [sim_ctrl]: Run 1 finished: stopped | score 74.7/100 | tracking 38.9/40 | time 15.7/40 (v_eq 11.79 m/s) | stop 20.0/20 (err +2.31 m) | completion 100.0% | RMS cte 0.053 m | time 5.09 s
+[sim_ctrl-2] [INFO] [1796214612.702680661] [sim_ctrl]: === Run 2/12 on 'straight': reset sent ===
+[vehicle_sim-1] [INFO] [1796214612.702764278] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214618.821667041] [sim_ctrl]: Run 2 finished: stopped | score 74.5/100 | tracking 38.8/40 | time 15.7/40 (v_eq 11.77 m/s) | stop 20.0/20 (err +2.30 m) | completion 100.0% | RMS cte 0.061 m | time 5.10 s
+[sim_ctrl-2] [INFO] [1796214620.852912679] [sim_ctrl]: === Run 3/12 on 'straight': reset sent ===
+[vehicle_sim-1] [INFO] [1796214620.853002008] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214626.921781996] [sim_ctrl]: Run 3 finished: stopped | score 75.0/100 | tracking 39.3/40 | time 15.8/40 (v_eq 11.84 m/s) | stop 20.0/20 (err +1.33 m) | completion 100.0% | RMS cte 0.037 m | time 5.07 s
+[sim_ctrl-2] [INFO] [1796214628.953355592] [sim_ctrl]: === Run 4/12 on 'wave': reset sent ===
+[vehicle_sim-1] [INFO] [1796214628.953461331] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214635.101495817] [sim_ctrl]: Run 4 finished: stopped | score 74.4/100 | tracking 38.4/40 | time 15.9/40 (v_eq 11.94 m/s) | stop 20.0/20 (err +1.78 m) | completion 100.0% | RMS cte 0.078 m | time 5.15 s
+[sim_ctrl-2] [INFO] [1796214637.102842047] [sim_ctrl]: === Run 5/12 on 'wave': reset sent ===
+[vehicle_sim-1] [INFO] [1796214637.102969296] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214643.221725523] [sim_ctrl]: Run 5 finished: stopped | score 74.6/100 | tracking 38.5/40 | time 16.1/40 (v_eq 12.05 m/s) | stop 20.0/20 (err +1.07 m) | completion 100.0% | RMS cte 0.073 m | time 5.10 s
+[vehicle_sim-1] [INFO] [1796214645.252744154] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214645.252750065] [sim_ctrl]: === Run 6/12 on 'wave': reset sent ===
+[sim_ctrl-2] [INFO] [1796214651.401772201] [sim_ctrl]: Run 6 finished: stopped | score 75.0/100 | tracking 39.0/40 | time 15.9/40 (v_eq 11.94 m/s) | stop 20.0/20 (err +2.11 m) | completion 100.0% | RMS cte 0.048 m | time 5.15 s
+[sim_ctrl-2] [INFO] [1796214653.403038120] [sim_ctrl]: === Run 7/12 on 'lane_change': reset sent ===
+[vehicle_sim-1] [INFO] [1796214653.403043420] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214659.501392465] [sim_ctrl]: Run 7 finished: stopped | score 74.9/100 | tracking 39.1/40 | time 15.8/40 (v_eq 11.87 m/s) | stop 20.0/20 (err +1.79 m) | completion 100.0% | RMS cte 0.045 m | time 5.10 s
+[sim_ctrl-2] [INFO] [1796214661.502648787] [sim_ctrl]: === Run 8/12 on 'lane_change': reset sent ===
+[vehicle_sim-1] [INFO] [1796214661.502667963] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214667.621802903] [sim_ctrl]: Run 8 finished: stopped | score 74.8/100 | tracking 39.0/40 | time 15.8/40 (v_eq 11.82 m/s) | stop 20.0/20 (err +2.23 m) | completion 100.0% | RMS cte 0.049 m | time 5.12 s
+[vehicle_sim-1] [INFO] [1796214669.652661041] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214669.652818348] [sim_ctrl]: === Run 9/12 on 'lane_change': reset sent ===
+[sim_ctrl-2] [INFO] [1796214675.701601629] [sim_ctrl]: Run 9 finished: stopped | score 75.2/100 | tracking 39.2/40 | time 16.0/40 (v_eq 11.98 m/s) | stop 20.0/20 (err +0.57 m) | completion 100.0% | RMS cte 0.039 m | time 5.05 s
+[vehicle_sim-1] [INFO] [1796214677.703444142] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214677.703505958] [sim_ctrl]: === Run 10/12 on 'circle': reset sent ===
+[sim_ctrl-2] [INFO] [1796214685.161502451] [sim_ctrl]: Run 10 finished: stopped | score 78.2/100 | tracking 38.7/40 | time 19.5/40 (v_eq 14.60 m/s) | stop 20.0/20 (err +0.74 m) | completion 100.0% | RMS cte 0.064 m | time 6.46 s
+[sim_ctrl-2] [INFO] [1796214687.202672100] [sim_ctrl]: === Run 11/12 on 'circle': reset sent ===
+[vehicle_sim-1] [INFO] [1796214687.202771187] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214694.701657317] [sim_ctrl]: Run 11 finished: stopped | score 78.1/100 | tracking 38.7/40 | time 19.4/40 (v_eq 14.55 m/s) | stop 20.0/20 (err +0.99 m) | completion 100.0% | RMS cte 0.066 m | time 6.48 s
+[vehicle_sim-1] [INFO] [1796214696.702611580] [vehicle_sim]: Reset received: vehicle back at initial pose
+[sim_ctrl-2] [INFO] [1796214696.702634403] [sim_ctrl]: === Run 12/12 on 'circle': reset sent ===
+[sim_ctrl-2] [INFO] [1796214704.221957910] [sim_ctrl]: Run 12 finished: stopped | score 78.1/100 | tracking 38.9/40 | time 19.3/40 (v_eq 14.46 m/s) | stop 20.0/20 (err +1.68 m) | completion 100.0% | RMS cte 0.057 m | time 6.52 s
+[sim_ctrl-2] [INFO] [1796214704.222586994] [sim_ctrl]: Evaluation finished: no task published, driver should stop.
+[sim_ctrl-2] [INFO] [1796214704.223023225] [sim_ctrl]: === Evaluation results ===
+[sim_ctrl-2] path         runs score/100  track/40  time/40  stop/20   v_eq |stop err|  results
+[sim_ctrl-2] straight        3      74.7      39.0     15.7     20.0  11.80     1.98 m  stopped, stopped, stopped
+[sim_ctrl-2] wave            3      74.6      38.7     16.0     20.0  11.98     1.65 m  stopped, stopped, stopped
+[sim_ctrl-2] lane_change     3      75.0      39.1     15.9     20.0  11.89     1.53 m  stopped, stopped, stopped
+[sim_ctrl-2] circle          3      78.1      38.8     19.4     20.0  14.53     1.14 m  stopped, stopped, stopped
+[sim_ctrl-2] OVERALL        12      75.6
+[sim_ctrl-2] [INFO] [1796214704.647731706] [sim_ctrl]: Results written to /home/nahathai/NTHU_RACING/NTHU-Racing_THRSimSimple/_RESULTS/2026-12-02_eval-result/2026-12-02_2030_pol_read0.2/eval.json and /home/nahathai/NTHU_RACING/NTHU-Racing_THRSimSimple/_RESULTS/2026-12-02_eval-result/2026-12-02_2030_pol_read0.2/eval.png
+[INFO] [sim_ctrl-2]: process has finished cleanly [pid 163068]
+[INFO] [vehicle_sim-1]: sending signal 'SIGINT' to process[vehicle_sim-1]
+[INFO] [vehicle_sim-1]: process has finished cleanly [pid 163066]

@@ -1,0 +1,1 @@
+params: -p stop_mode:=profile -p max_speed:=25.0 -p max_lateral_accel:=18.0 -p max_accel:=24.0 -p max_decel:=8.0

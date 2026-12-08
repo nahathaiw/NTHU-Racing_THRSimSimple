@@ -71,6 +71,19 @@ public:
     a_lat_ = declare_parameter("lat_accel", 3.0);            // allowed v^2*kappa [m/s^2]
     brake_ = declare_parameter("brake_decel", 3.5);          // planned braking [m/s^2]
     stop_aim_ = declare_parameter("stop_aim", 1.5);          // plan to stop this far PAST finish [m]
+    speed_read_time_ = declare_parameter("speed_read_time", 0.0);  // read speed limits this far ahead [s], 0 = off
+    // 2026-12-02 full MPC (steer_mode mpc, or blend_mpc > 0 with pp). All off by default.
+    blend_mpc_ = declare_parameter("blend_mpc", 0.0);
+    mpc_n_ = declare_parameter("mpc_n", 20);                 // horizon steps
+    mpc_dt_ = declare_parameter("mpc_dt", 0.05);             // step [s] (horizon = n * dt)
+    mpc_qe_ = declare_parameter("mpc_q_e", 1.0);             // weight on sideways error^2
+    mpc_qpsi_ = declare_parameter("mpc_q_psi", 1.0);         // weight on heading error^2
+    mpc_qterm_ = declare_parameter("mpc_q_term", 5.0);       // multiplier on the last step's state cost
+    mpc_r_ = declare_parameter("mpc_r", 3.0);                // weight on (u - feed-forward)^2
+    mpc_rd_ = declare_parameter("mpc_r_d", 1.0);             // weight on steering change between steps
+    mpc_rate_con_ = declare_parameter("mpc_rate_con", true); // constrain the wheel's turn rate
+    mpc_iters_ = declare_parameter("mpc_iters", 150);        // ADMM iterations per solve
+    mpc_rho_ = declare_parameter("mpc_rho", 1.0);            // ADMM step
     ld_base_ = declare_parameter("lookahead_base", 2.5);     // [m]
     ld_gain_ = declare_parameter("lookahead_gain", 0.4);     // extra lookahead per m/s [s]
     wheelbase_ = declare_parameter("wheelbase", 2.5);        // [m]
@@ -375,6 +388,164 @@ private:
     return std::clamp(u, -max_steer_, max_steer_);
   }
 
+  // ------------------------------------------------------------- 2026-12-02: full linear MPC with constraints
+  // Model (same as LQR, but time-varying along the path ahead), step mpc_dt, horizon mpc_n:
+  //   e[k+1]   = e + v dt psi
+  //   psi[k+1] = psi + v dt / L * delta - v dt kappa[k]          (kappa = path curvature mpc_dt*k ahead)
+  //   delta[k+1] = delta + dt / tau * (u - delta)                (steering lag)
+  // Cost: sum q_e e^2 + q_psi psi^2 (x q_term at the end) + r (u - atan(L kappa))^2 + r_d (u[k] - u[k-1])^2
+  // Constraints: |u| <= max_steer;  |u - delta| / tau <= steer_rate  (the wheel turns at most steer_rate)
+  // Solved as a dense QP over U = [u0..u(N-1)] with a small ADMM solver (OSQP's algorithm), warm-started.
+  // Only u0 is applied; the problem is solved again next cycle.
+  double steer_mpc(const Pose & p, double st, double v)
+  {
+    const int N = std::max(2, mpc_n_);
+    const double dt = mpc_dt_, tau = std::max(steer_tau_, 1e-3), L = wheelbase_;
+    v = std::max(std::fabs(v), 1.0);
+    const Location l = locate(p.x, p.y);
+    const size_t from = l.index > 0 ? l.index - 1 : 0;
+    const Pt q = point_at(l.s, from);
+    const double head = heading_at(l.s, from);
+    double x[3] = {std::cos(head) * (p.y - q.y) - std::sin(head) * (p.x - q.x), wrap(p.yaw - head), st};
+    std::vector<double> kap(N), uff(N);
+    for (int k = 0; k < N; ++k) {
+      kap[k] = kappa_at(l.s + v * dt * k, from);
+      uff[k] = std::atan(L * kap[k]);
+    }
+    // Condensed prediction: state_k (k = 1..N) = G_k U + o_k.  G: 3N x N, o: 3N.
+    std::vector<double> G(3 * N * N, 0.0), o(3 * N, 0.0);
+    const double A[3][3] = {{1.0, v * dt, 0.0}, {0.0, 1.0, v * dt / L}, {0.0, 0.0, 1.0 - dt / tau}};
+    const double B[3] = {0.0, 0.0, dt / tau};
+    std::vector<double> Gprev(3 * N, 0.0);   // G of the previous step (3 x N), row-major
+    double oprev[3] = {x[0], x[1], x[2]};
+    for (int k = 0; k < N; ++k) {
+      std::vector<double> Gk(3 * N, 0.0);
+      double ok[3];
+      for (int i = 0; i < 3; ++i) {
+        ok[i] = 0.0;
+        for (int j = 0; j < 3; ++j) {ok[i] += A[i][j] * oprev[j];}
+        for (int c = 0; c < N; ++c) {
+          double g = 0.0;
+          for (int j = 0; j < 3; ++j) {g += A[i][j] * Gprev[j * N + c];}
+          Gk[i * N + c] = g;
+        }
+        Gk[i * N + k] += B[i];
+      }
+      ok[1] -= v * dt * kap[k];
+      for (int i = 0; i < 3; ++i) {
+        o[3 * k + i] = ok[i];
+        for (int c = 0; c < N; ++c) {G[(3 * k + i) * N + c] = Gk[i * N + c];}
+      }
+      Gprev = Gk;
+      std::copy(ok, ok + 3, oprev);
+    }
+    // QP: minimise 1/2 U'P U + c'U
+    std::vector<double> P(N * N, 0.0), c(N, 0.0);
+    auto add_sq = [&](const double * g, double off, double w) {   // w (g'U + off)^2
+      for (int a = 0; a < N; ++a) {
+        if (g[a] == 0.0) {continue;}
+        c[a] += w * off * g[a];
+        for (int b = 0; b < N; ++b) {P[a * N + b] += w * g[a] * g[b];}
+      }
+    };
+    for (int k = 0; k < N; ++k) {
+      const double wt = (k == N - 1) ? mpc_qterm_ : 1.0;
+      add_sq(&G[(3 * k + 0) * N], o[3 * k + 0], mpc_qe_ * wt);
+      add_sq(&G[(3 * k + 1) * N], o[3 * k + 1], mpc_qpsi_ * wt);
+      P[k * N + k] += mpc_r_;
+      c[k] -= mpc_r_ * uff[k];
+      P[k * N + k] += mpc_rd_;
+      if (k == 0) {
+        c[0] -= mpc_rd_ * last_steer_;
+      } else {
+        P[(k - 1) * N + (k - 1)] += mpc_rd_;
+        P[k * N + (k - 1)] -= mpc_rd_;
+        P[(k - 1) * N + k] -= mpc_rd_;
+      }
+    }
+    // Constraints l <= C U <= h: rows 0..N-1 box on u; rows N..2N-1: u_k - delta_k within +-tau*steer_rate
+    const int M = 2 * N;
+    std::vector<double> C(M * N, 0.0), lo(M), hi(M);
+    for (int k = 0; k < N; ++k) {
+      C[k * N + k] = 1.0;
+      lo[k] = -max_steer_;
+      hi[k] = max_steer_;
+      const int r = N + k;
+      C[r * N + k] = 1.0;
+      double off = x[2];                       // delta_k: k = 0 is the current (predicted) wheel angle
+      if (k > 0) {
+        for (int b = 0; b < N; ++b) {C[r * N + b] -= G[(3 * (k - 1) + 2) * N + b];}
+        off = o[3 * (k - 1) + 2];
+      }
+      const double band = mpc_rate_con_ ? tau * steer_rate_ : 1e3;
+      lo[r] = off - band;
+      hi[r] = off + band;
+    }
+    // ADMM (OSQP): K = P + sigma I + rho C'C, factor once (Cholesky)
+    const double rho = mpc_rho_, sigma = 1e-6, alpha = 1.6;
+    std::vector<double> K = P;
+    for (int a = 0; a < N; ++a) {
+      K[a * N + a] += sigma;
+      for (int b = 0; b < N; ++b) {
+        double s = 0.0;
+        for (int r = 0; r < M; ++r) {s += C[r * N + a] * C[r * N + b];}
+        K[a * N + b] += rho * s;
+      }
+    }
+    for (int j = 0; j < N; ++j) {   // in-place Cholesky, lower triangle
+      double d = K[j * N + j];
+      for (int k = 0; k < j; ++k) {d -= K[j * N + k] * K[j * N + k];}
+      d = std::sqrt(std::max(d, 1e-12));
+      K[j * N + j] = d;
+      for (int i = j + 1; i < N; ++i) {
+        double s = K[i * N + j];
+        for (int k = 0; k < j; ++k) {s -= K[i * N + k] * K[j * N + k];}
+        K[i * N + j] = s / d;
+      }
+    }
+    // warm start: last solution shifted by one step
+    if (static_cast<int>(mpc_u_.size()) != N) {mpc_u_.assign(N, last_steer_); mpc_y_.assign(M, 0.0);}
+    std::vector<double> U(N), z(M), y = mpc_y_, rhs(N), tmp(N), zt(M);
+    for (int k = 0; k < N; ++k) {U[k] = mpc_u_[std::min(k + 1, N - 1)];}
+    for (int r = 0; r < M; ++r) {
+      double s = 0.0;
+      for (int b = 0; b < N; ++b) {s += C[r * N + b] * U[b];}
+      z[r] = std::clamp(s, lo[r], hi[r]);
+    }
+    for (int it = 0; it < mpc_iters_; ++it) {
+      for (int a = 0; a < N; ++a) {
+        double s = sigma * U[a] - c[a];
+        for (int r = 0; r < M; ++r) {s += C[r * N + a] * (rho * z[r] - y[r]);}
+        rhs[a] = s;
+      }
+      for (int i = 0; i < N; ++i) {   // solve L L' x = rhs
+        double s = rhs[i];
+        for (int k = 0; k < i; ++k) {s -= K[i * N + k] * tmp[k];}
+        tmp[i] = s / K[i * N + i];
+      }
+      for (int i = N - 1; i >= 0; --i) {
+        double s = tmp[i];
+        for (int k = i + 1; k < N; ++k) {s -= K[k * N + i] * rhs[k];}
+        rhs[i] = s / K[i * N + i];
+      }
+      for (int r = 0; r < M; ++r) {
+        double s = 0.0;
+        for (int b = 0; b < N; ++b) {s += C[r * N + b] * rhs[b];}
+        zt[r] = s;
+      }
+      for (int a = 0; a < N; ++a) {U[a] = alpha * rhs[a] + (1.0 - alpha) * U[a];}
+      for (int r = 0; r < M; ++r) {
+        const double zr = alpha * zt[r] + (1.0 - alpha) * z[r];
+        const double zn = std::clamp(zr + y[r] / rho, lo[r], hi[r]);
+        y[r] += rho * (zr - zn);
+        z[r] = zn;
+      }
+    }
+    mpc_u_ = U;
+    mpc_y_ = y;
+    return std::clamp(U[0], -max_steer_, max_steer_);
+  }
+
   // ------------------------------------------------------------- path helpers for Stanley / feed-forward
   double heading_at(double s_target, size_t from) const
   {
@@ -526,6 +697,11 @@ private:
         steer = steer_stanley_ff(p, v_actual_);
       } else if (mode_ == "lqr") {
         steer = steer_lqr(p, st_pred, v_actual_);
+      } else if (mode_ == "mpc") {
+        steer = steer_mpc(p, st_pred, v_actual_);
+      } else if (blend_mpc_ > 0.0) {  // 2026-12-02: pure pursuit + full MPC
+        steer = std::clamp((1.0 - blend_mpc_) * steer + blend_mpc_ * steer_mpc(p, st_pred, v_actual_),
+            -max_steer_, max_steer_);
       } else if (blend_lqr_ > 0.0) {  // combination: pure pursuit (good straight/circle) + LQR (good wave)
         steer = std::clamp((1.0 - blend_lqr_) * steer + blend_lqr_ * steer_lqr(p, st_pred, v_actual_),
             -max_steer_, max_steer_);
@@ -546,8 +722,13 @@ private:
         const size_t horizon =
           static_cast<size_t>((cruise_ * cruise_ / (2.0 * brake_) + 10.0) / 0.5) + 1;
         const size_t last = std::min(finish_, loc.index + horizon);
-        for (size_t j = loc.index; j <= last; ++j) {
-          const double dist = std::max(0.0, s_[j] - loc.s);
+        // 2026-12-02 (from TH11 control_lookahead): read the speed profile speed_read_time s ahead of the car, so the
+        // speed loop's lag is covered (accelerate out of a curve a little earlier). 0 = off (read at the car).
+        const double s_read = loc.s + speed_read_time_ * std::max(0.0, v_actual_);
+        size_t j0 = loc.index;
+        while (j0 < last && s_[j0] < s_read) {++j0;}
+        for (size_t j = j0; j <= last; ++j) {
+          const double dist = std::max(0.0, s_[j] - s_read);
           const double vc = kappa_[j] > 1e-4 ? std::sqrt(a_lat_ / kappa_[j]) : cruise_;
           // can we still brake from here down to vc by node j?
           v = std::min(v, std::sqrt(vc * vc + 2.0 * brake_ * dist));
@@ -626,6 +807,12 @@ private:
   std::vector<double> ilc_sum_;                      // this run: sum of sideways error per 0.5 m
   std::vector<int> ilc_cnt_;
 
+  double speed_read_time_ = 0.0;
+  double blend_mpc_ = 0.0, mpc_dt_ = 0.05, mpc_qe_ = 1.0, mpc_qpsi_ = 1.0, mpc_qterm_ = 5.0, mpc_r_ = 3.0, mpc_rd_ = 1.0;
+  double mpc_rho_ = 1.0;
+  int mpc_n_ = 20, mpc_iters_ = 150;
+  bool mpc_rate_con_ = true;
+  std::vector<double> mpc_u_, mpc_y_;   // warm start
   double cruise_, a_lat_, brake_, stop_aim_, ld_base_, ld_gain_, wheelbase_, max_steer_;
 
   rclcpp::Subscription<RefPath>::SharedPtr path_sub_;

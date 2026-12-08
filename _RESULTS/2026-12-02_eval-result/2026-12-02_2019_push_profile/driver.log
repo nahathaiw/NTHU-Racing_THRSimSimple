@@ -1,0 +1,2 @@
+[INFO] [1796213994.949535273] [th11_driver]: TH11 stack on THRSim: stop_mode=profile max_speed=25.0 lat=18.0 acc=24.0 dec=8.0
+[INFO] [1796214082.214033103] [rclcpp]: signal_handler(signum=15)

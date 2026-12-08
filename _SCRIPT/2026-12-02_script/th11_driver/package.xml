@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>th11_driver</name>
+  <version>0.1.0</version>
+  <description>Test: TH11-Driverless control stack (profiler speed profile + control_lookahead pure pursuit) driving THRSim</description>
+  <maintainer email="none@example.com">nthu</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>thr_sim_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,8 @@
+path         runs score/100  track/40  time/40  stop/20   v_eq |stop err|  results
+straight        3      74.3      38.6     15.7     20.0  11.78     2.06 m  stopped, stopped, stopped
+wave            3      71.5      36.1     15.5     20.0  11.61     2.81 m  stopped, stopped, stopped
+lane_change     3      74.0      38.2     15.7     20.0  11.80     2.76 m  stopped, stopped, stopped
+circle          3      77.6      38.2     19.4     20.0  14.51     1.27 m  stopped, stopped, stopped
+OVERALL        12      74.4
+[INFO] [1796218457.137978536] [sim_ctrl]: Results written to /home/nahathai/NTHU_RACING/NTHU-Racing_THRSimSimple/_RESULTS/2026-12-02_eval-result/2026-12-02_2132_m1_mpc_default/eval.json and /home/nahathai/NTHU_RACING/NTHU-Racing_THRSimSimple/_RESULTS/2026-12-02_eval-result/2026-12-02_2132_m1_mpc_default/eval.png
+[INFO] [sim_ctrl-2]: process has finished cleanly [pid 169589]
